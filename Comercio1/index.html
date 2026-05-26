@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comercio 1 - Pasarela de Pagos Premium</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  
+  <!-- Background Animated Gradients -->
+  <div class="bg-gradient-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">✦</span>
+        <h1>PaySphere <span class="badge">COMERCIO 1</span></h1>
+      </div>
+      <div class="user-status-area" id="headerUserArea" style="display: none;">
+        <span class="user-welcome">Sesión: <strong id="loggedInUser">comercio@pasarela.com</strong></span>
+        <button id="btnLogout" class="btn btn-secondary btn-sm">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <!-- MAIN CARD -->
+    <main class="app-main">
+      
+      <!-- LOGIN SECTION -->
+      <section id="sectionLogin" class="glass-card fade-in">
+        <div class="card-header">
+          <h2>Iniciar Sesión en la Pasarela</h2>
+          <p>Autentícate con tus credenciales de Comercio para habilitar transacciones protegidas con JWT.</p>
+        </div>
+        <form id="formLogin" class="form-grid">
+          <div class="form-group">
+            <label for="loginEmail">Correo del Comercio</label>
+            <input type="email" id="loginEmail" placeholder="ejemplo@pasarela.com" required value="comercio@pasarela.com">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Contraseña de API</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required value="password">
+          </div>
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-block">
+            <span>Autenticar y Obtener JWT</span>
+            <span class="btn-spinner" id="loginSpinner" style="display: none;"></span>
+          </button>
+        </form>
+        <div class="card-footer">
+          <span class="info-tag">Seguridad JWT habilitada (HMAC-SHA256)</span>
+        </div>
+      </section>
+
+      <!-- TRANSACTION SECTION -->
+      <section id="sectionTransaction" class="glass-card fade-in" style="display: none;">
+        <div class="card-header">
+          <h2>Registrar Transacción de Pago</h2>
+          <p>Envía una orden de débito y crédito a través del intermediador de pagos REST.</p>
+        </div>
+        
+        <form id="formTransaction" class="form-grid">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cuentaOrigen">Cuenta de Origen (Cliente)</label>
+              <div class="input-with-hint">
+                <input type="text" id="cuentaOrigen" placeholder="Ej: 101-1111 (BNB) o 201-1111 (BEC)" required>
+                <small class="input-hint" id="originHint">Ej: 1xx para BNB, 2xx para B. Económico</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cuentaDestino">Cuenta de Destino (Comercio)</label>
+              <div class="input-with-hint">
+                <input type="text" id="cuentaDestino" placeholder="Ej: 101-3333 (BNB) o 201-3333 (BEC)" required>
+                <small class="input-hint" id="destHint">Ej: 1xx para BNB, 2xx para B. Económico</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="monto">Monto a Transferir (Bs)</label>
+              <input type="number" id="monto" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="fecha">Fecha de Transacción</label>
+              <input type="text" id="fecha" readonly>
+            </div>
+          </div>
+
+          <button type="submit" id="btnTransferSubmit" class="btn btn-gradient btn-block">
+            <span>Confirmar y Procesar Transacción</span>
+            <span class="btn-spinner" id="transferSpinner" style="display: none;"></span>
+          </button>
+        </form>
+
+        <!-- TOKEN DEBUG VIEW -->
+        <div class="token-debug-panel">
+          <div class="panel-header">
+            <h3>Token JWT Activo (Bearer Token)</h3>
+            <button class="btn btn-text btn-xs" id="btnCopyToken">Copiar</button>
+          </div>
+          <div class="token-value" id="tokenDisplay">Ningún token cargado</div>
+        </div>
+      </section>
+
+      <!-- RESULTS PANEL -->
+      <section id="sectionResult" class="result-overlay" style="display: none;">
+        <div class="result-modal glass-card">
+          <div class="result-icon" id="resultIcon">✓</div>
+          <h3 id="resultTitle">Transacción Exitosa</h3>
+          <p id="resultMessage">El pago se ha procesado y los saldos han sido actualizados en los bancos correspondientes.</p>
+          <div class="result-details" id="resultDetails"></div>
+          <button id="btnResultClose" class="btn btn-primary">Volver al Panel</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <footer class="app-footer-bar">
+      <p>Sistemas Distribuidos (SIS-258) &copy; 2026 - Universidad de San Francisco Xavier de Chuquisaca</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
